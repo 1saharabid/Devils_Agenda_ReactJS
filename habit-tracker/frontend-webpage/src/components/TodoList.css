@@ -13,4 +13,7 @@
 	flex: 1;
 }
 
-
+.my-todo-list-layout img {
+  width: 800px;
+  border-radius: 12px;
+}

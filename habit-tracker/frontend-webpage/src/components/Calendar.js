@@ -1,21 +1,14 @@
-import React from 'react';
+//import React from 'react';
+import './Calendar.css';
 
-const Calendar = () => {
-    const handleButtonClick = (link) => {
-        window.location.href = link;
-    };
-
-    return (
-        <div className="calendar-container">
-            <h1>Calendar</h1>
-            <div className="button-container">
-                <button onClick={() => handleButtonClick('#')}>Button 1</button>
-                <button onClick={() => handleButtonClick('#')}>Button 2</button>
-                <button onClick={() => handleButtonClick('#')}>Button 3</button>
-                <button onClick={() => handleButtonClick('#')}>Button 4</button>
-            </div>
-        </div>
-    );
-};
-
+const Calendar = () => (
+  <div className="calendar">
+    
+    <div className="calendar-grid">
+      <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+      <div> 1 </div><div> 2 </div><div> 3 </div><div> 4 </div><div> 5 </div><div> 6 </div><div> 7 </div>
+    </div>
+  </div>
+);
 export default Calendar;
+

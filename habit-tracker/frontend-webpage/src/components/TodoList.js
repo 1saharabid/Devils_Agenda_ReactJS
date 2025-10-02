@@ -1,38 +1,44 @@
 import React, { useState } from 'react';
+import './TodoList.css';
+
 
 const TodoList = () => {
     const [tasks, setTasks] = useState([]);
     const [task, setTask] = useState('');
 
     const addTask = () => {
-        if (task) {
+        if (task.trim()) {
             setTasks([...tasks, { text: task, completed: false }]);
             setTask('');
         }
     };
 
     const toggleTaskCompletion = (index) => {
-        const newTasks = tasks.map((t, i) => 
+        setTasks(tasks.map((t, i) =>
             i === index ? { ...t, completed: !t.completed } : t
-        );
-        setTasks(newTasks);
+        ));
     };
 
     const removeTask = (index) => {
-        const newTasks = tasks.filter((_, i) => i !== index);
-        setTasks(newTasks);
-    };
+        setTasks(tasks.filter((_, i) => i !== index));
+    }; 
+
+    React.useEffect(() => {
+        const savedTasks = localStorage.getItem('myTodoListTasks');
+        if (savedTasks) {
+            setTasks(JSON.parse(savedTasks));
+        }
+    }, []);
+
+    React.useEffect(() => {
+        localStorage.setItem('myTodoListTasks', JSON.stringify(tasks));
+    }, [tasks]);
 
     return (
-        <div>
-            <h2>Todo List</h2>
-            <input 
-                type="text" 
-                value={task} 
-                onChange={(e) => setTask(e.target.value)} 
-                placeholder="Add a new task" 
-            />
-            <button onClick={addTask}>Add Task</button>
+        <div className="todo-list-container">
+            {/* Title removed */}
+            {/* Input text box removed */}
+            {/* Add Task button removed */}
             <ul>
                 {tasks.map((t, index) => (
                     <li key={index} style={{ textDecoration: t.completed ? 'line-through' : 'none' }}>
